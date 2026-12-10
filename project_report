@@ -25,7 +25,7 @@ https://github.com/Andrew-S0127/CSC-Final-Project
 [Describe the experiments, baseline comparison, results, plots, and discussion.]
 
 ## 6. AI Usage
-[Describe how AI tools were used, what they got wrong, and what you fixed or rejected.]
-
+- Used AI assistance to create the event class (Claude Opus 5.5). Initially didn't take into account day, month, year so we adjusted its code to
+utilize the unix epoch value for a time, which is a very large value, so we will utilize long long variables for start and end.
 ## 7. Team Contributions
-[Describe each team member's contributions.]
+Griffin: Created class for individual events
