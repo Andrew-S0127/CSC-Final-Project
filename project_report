@@ -26,6 +26,7 @@ https://github.com/Andrew-S0127/CSC-Final-Project
 
 ## 6. AI Usage
 - Used AI assistance to create the event class (Claude Opus 5.5). Initially didn't take into account day, month, year so we adjusted its code to
-utilize the unix epoch value for a time, which is a very large value, so we will utilize long long variables for start and end.
+utilize the unix epoch value for a time, which is a very large value, so we will utilize long long variables for start and end. Also used to 
+make the brute force linear baseline to compare the tree against.
 ## 7. Team Contributions
-Griffin: Created class for individual events
+Griffin: Created class for individual events and brute force baseline
