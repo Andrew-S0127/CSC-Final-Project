@@ -13,13 +13,30 @@
 https://github.com/Andrew-S0127/CSC-Final-Project
 
 ## 2. Problem
-[Describe the problem, intended users, and what the project does.]
+The general problem we are trying to solve is to create a program that allows for different parties to share a scheduling program. This program will take events and mark them in a calendar while being mindful of user input to create, remove, and search for events. We also want it to handle event collisions (events that are on the same date and time and conflict).
+	The CS problem we are solving is iterative speed on large scales (since the event scheduler is meant to be shared by many parties). Normally, we could compare old events to new events to determine if those events would conflict. This linear comparison method using some sort of array or vector data structure costs O(n) time. We need to find a way to reduce this time because our program is meant to handle large n values for a large number of people. 
+We built this program for people or organizations that require large-scale scheduling. This may include any large businesses that have many employees meeting with their clientele and/or meetings within their company (project meetings, team meetings etc.). It also has potential uses for school class scheduling for college students and universities that need to plan large-scale scheduling without having important key classes conflict with each other. 
+
 
 ## 3. Design
-[Describe the advanced data structure, how it works, and its key operations.]
+Our solution is to use a self-balancing interval tree. We chose this data structure because it’s similar to LLRB trees, a data structure that we learned in class and already have an understanding of. LLRB trees can be an underlying base for our interval tree, as both data structures are self-balancing. We learned that LLRB trees force all operations to be O(log n), and so our interval tree will aim for the same result. The main difference between the two is that interval trees store intervals as their nodes, whereas LLRB trees store individual keys. This is important for our program because we need intervals to represent scheduling times (ex., 1:00 PM - 2:00 PM). With intervals as our data, we will implement a way to find overlapping intervals similar to how we search for keys in a traditional LLRB tree. Key operations in interval trees are similar to those in LLRB trees. That being, they both have nodes that store data and colors, these colors work the same way they do in LLRB trees, and so do their “fixes” ( rotate left, rotate right, flip colors). As explained briefly before, interval tree nodes hold intervals rather than keys, so they will hold data “x-y” rather than LLRB trees that just hold “x”. Similar to LLRB trees, however, the interval tree will sift through the data the same way by tree pruning, which forces its search time to be like an LLRB tree: O(Log n).
+
 
 ## 4. Complexity Analysis
-[Analyze the time and space complexity of the main operations.]
+compare() - O(1) - Compares intervals by start time, end time, then ID
+overlaps() - O(1) - Determines if two intervals overlap
+insert(p,start,end,id) - O(log n) - Inserts recursively, and self balances through LLRB balancing rules 1,2 and 3
+contains(p, start, end, id) - O(log n) - Searches tree for interval and ID by comparing keys and pruning the tree. 
+find_min(p) - O(log n) - Find left most node in the tree
+remove(p,start,end, id) - prunes tree to find interval and ID, deletes node, self balances through LLRB balancing, rotating if needed, checking leaf case, etc.
+inorder(p) - O(n) - prints keys in inorder traversal
+rotate_left - O(1) - Right child moves up, adjusts colors, updates max_end
+rotate_right - O(1) - Left child moves up, adjusts colors, updates max_end
+flip_colors(p) - O(1) - flips colors between parent and children
+move_red_left(p) - O(1) - Distributes red links to prepare deletion of black node to maintain black node height property.
+move_red_right(p) - O(1) -
+
+
 
 ## 5. Evaluation
 [Describe the experiments, baseline comparison, results, plots, and discussion.]
@@ -28,5 +45,7 @@ https://github.com/Andrew-S0127/CSC-Final-Project
 - Used AI assistance to create the event class (Claude Opus 5.5). Initially didn't take into account day, month, year so we adjusted its code to
 utilize the unix epoch value for a time, which is a very large value, so we will utilize long long variables for start and end. Also used to 
 make the brute force linear baseline to compare the tree against.
+remove(p, start, end, id) - could not remove without disrupting LLRB properties; used AI to help "prepare" the subtrees for deletion, intervaltest.cpp for testing interval.cpp 
 ## 7. Team Contributions
-Griffin: Created class for individual events and brute force baseline
+Griffin: Created class for individual events and brute force baseline, interval.cpp & interval.h
+Andrew: BST.cpp and BST.h baseline for interval tree, interval.cpp & interval.h, 2 & 3 & 4 of project report 
