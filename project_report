@@ -48,4 +48,4 @@ make the brute force linear baseline to compare the tree against.
 remove(p, start, end, id) - could not remove without disrupting LLRB properties; used AI to help "prepare" the subtrees for deletion, intervaltest.cpp for testing interval.cpp 
 ## 7. Team Contributions
 Griffin: Created class for individual events and brute force baseline, interval.cpp & interval.h
-Andrew: BST.cpp and BST.h baseline for interval tree, interval.cpp & interval.h, 2 & 3 & 4 of project report 
+Andrew: BST.cpp and BST.h baseline for interval tree, interval.cpp & interval.h, 2 & 3 & 4 of project report, ppt presentation.
