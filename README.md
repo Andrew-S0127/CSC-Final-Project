@@ -7,7 +7,7 @@ To use, run: g++ -std=c++17 -O2 cli.cpp scheduler.cpp interval.cpp -o calendar
 ./calendar
 
 List of commands: 
-///////////////////////////////////////////////////////////////////////////
+
 add <id> <date> <start> [<date>] <end> [force]
         add an event; rejected if it overlaps another unless 'force'
         e.g. add 1 2026-12-16 09:00 10:00
@@ -22,5 +22,5 @@ add <id> <date> <start> [<date>] <end> [force]
   count                               number of events stored
   help                                show this message
   quit                                exit
-///////////////////////////////////////////////////////////////////////////
+
 This list can be seen again with the "help" command.
