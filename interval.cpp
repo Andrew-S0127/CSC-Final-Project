@@ -389,7 +389,7 @@ std::vector<int> interval::find_all_conflicts(long long start, long long end) co
 }
 
 //////////////////////////////////////////////////
-// Debug: invariant checking
+// Debug: invariant checking (check if BST and LLRB properties are maintained)
 
 // lo/hi are the nodes bounding this subtree's keys (nullptr = unbounded)
 int interval::check(Node* p, const Node* lo, const Node* hi) const {
