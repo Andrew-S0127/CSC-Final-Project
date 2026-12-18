@@ -25,10 +25,10 @@ Our solution is to use a self-balancing interval tree. We chose this data struct
 ## 4. Complexity Analysis
 compare() - O(1) - Compares intervals by start time, end time, then ID
 overlaps() - O(1) - Determines if two intervals overlap
-insert(p,start,end,id) - O(log n) - Inserts recursively, and self balances through LLRB balancing rules 1,2 and 3
+insert(p,start,end,id) - O(log n) - Inserts recursively, and self-balances through LLRB balancing rules 1,2 and 3
 contains(p, start, end, id) - O(log n) - Searches tree for interval and ID by comparing keys and pruning the tree. 
 find_min(p) - O(log n) - Find left most node in the tree
-remove(p,start,end, id) - prunes tree to find interval and ID, deletes node, self balances through LLRB balancing, rotating if needed, checking leaf case, etc.
+remove(p,start,end, id) - prunes tree to find interval and ID, deletes node, self-balances through LLRB balancing, rotating if needed, checking leaf case, etc.
 inorder(p) - O(n) - prints keys in inorder traversal
 rotate_left - O(1) - Right child moves up, adjusts colors, updates max_end
 rotate_right - O(1) - Left child moves up, adjusts colors, updates max_end
@@ -40,20 +40,20 @@ move_red_right(p) - O(1) -
 
 ## 5. Evaluation
 When testing at 1000, 10,000, and 100,000 events, we gave each an additional 5,000 conflict queries (duplicate events that are intentionally made to conflict with another event. 
-Each higher order of events showed an increased amount of time saved with our interval tree compared to the standard brute-force vector with the interval tree taking 
+Each higher order of events showed an increased amount of time saved with our interval tree compared to the standard brute-force vector, with the interval tree taking 
 0.526 ms, 1.011ms, and 5.742ms respectively. This is compared to the baseline tree of 5.775 ms, 35.426 ms, and 312.297 ms, respectively. From these numbers, we can see
 how much more effective the interval-tree is. In the 100,000-event test, the interval tree maintained a height of 16. 
 
 ## 6. AI Usage
-- Used Claude Opus 5.5 for code generation. Initially didn't take into account day, month, year in the event class so we adjusted its code to
-utilize the unix epoch value for a time, which is a very large value, so we will utilize long long variables for start and end. Also used to 
-make the brute force linear baseline and the scheduler header.
-- Helped advance code from BST -> LLRB -> Interval tree. 
+- Used Claude Opus 5.5 for code generation. Initially didn't take into account day, month, year in the event class, so we adjusted its code to
+utilize the unix epoch value for a time, which is a very large value, so we will utilize long long variables for start and end. 
+- Used to make the brute force linear baseline and the scheduler header.
+- Helped advance code from hand-coded BST -> AI-assisted LLRB 
 ex. 
 remove(p, start, end, id) - could not remove without disrupting LLRB properties; used AI to help "prepare" the subtrees for deletion
 -intervaltest.cpp for testing interval.cpp
 -Benchmarking interval vs baseline search times. 
 -graphs for said benchmarks
 ## 7. Team Contributions
-Griffin: Created class for individual events and brute force baseline, interval.cpp & interval.h
-Andrew: BST.cpp and BST.h baseline for interval tree, interval.cpp & interval.h, 2 & 3 & 4 & 5 of project report, ppt presentation.
+Griffin: Created a class for individual events and a brute-force baseline, worked on interval.cpp & interval.h
+Andrew: BST.cpp and BST.h baseline for interval tree, worked on interval.cpp & interval.h, 2 & 3 & 4 & 5 of project report, ppt presentation.
