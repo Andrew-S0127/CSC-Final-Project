@@ -48,10 +48,12 @@ how much more effective the interval-tree is. In the 100,000-event test, the int
 - Used Claude Opus 5.5 for code generation. Initially didn't take into account day, month, year in the event class so we adjusted its code to
 utilize the unix epoch value for a time, which is a very large value, so we will utilize long long variables for start and end. Also used to 
 make the brute force linear baseline and the scheduler header.
-- Also appeared that the generated code was initially just a red-black tree, not an interval tree, so we went back in and adjusted the rotations and
-color flips to work for an interval tree.
-remove(p, start, end, id) - could not remove without disrupting LLRB properties; used AI to help "prepare" the subtrees for deletion, intervaltest.cpp for testing interval.cpp
-Benchmarking interval vs baseline search times. 
+- Helped advance code from BST -> LLRB -> Interval tree. 
+ex. 
+remove(p, start, end, id) - could not remove without disrupting LLRB properties; used AI to help "prepare" the subtrees for deletion
+-intervaltest.cpp for testing interval.cpp
+-Benchmarking interval vs baseline search times. 
+-graphs for said benchmarks
 ## 7. Team Contributions
 Griffin: Created class for individual events and brute force baseline, interval.cpp & interval.h
 Andrew: BST.cpp and BST.h baseline for interval tree, interval.cpp & interval.h, 2 & 3 & 4 & 5 of project report, ppt presentation.
